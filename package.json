@@ -1,0 +1,15 @@
+{
+  "name": "sudoku-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sudoku Challenge：五種難度、50 道唯一解關卡的現代化數獨網頁遊戲（純前端、無外部依賴）。",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "generate:puzzles": "node scripts/generate-puzzles.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

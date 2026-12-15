@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sudoku Challenge：五種難度、50 道唯一解關卡的現代化數獨網頁遊戲，支援計時、計分、筆記、提示與本機紀錄。">
+  <meta name="theme-color" content="#f4f6fb" id="themeColorMeta">
+  <title>Sudoku Challenge｜數獨挑戰</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.03-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-continue" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24">
+      <path d="M8 21h8"/>
+      <path d="M12 17v4"/>
+      <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+      <path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/>
+      <path d="M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.2 9a3 3 0 0 1 5.7 1.1c0 2-2.9 2.4-2.9 4"/>
+      <path d="M12 17.2h.01"/>
+    </symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24">
+      <path d="M9 14 4 9l5-5"/>
+      <path d="M4 9h10a6 6 0 0 1 0 12h-3"/>
+    </symbol>
+    <symbol id="icon-redo" viewBox="0 0 24 24">
+      <path d="m15 14 5-5-5-5"/>
+      <path d="M20 9H10a6 6 0 0 0 0 12h3"/>
+    </symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24">
+      <path d="M9 18h6"/>
+      <path d="M10 22h4"/>
+      <path d="M8.4 14.6a6 6 0 1 1 7.2 0c-.9.7-1.6 1.6-1.6 2.9h-4c0-1.3-.7-2.2-1.6-2.9Z"/>
+    </symbol>
+    <symbol id="icon-eraser" viewBox="0 0 24 24">
+      <path d="m7 21-4.3-4.3a2 2 0 0 1 0-2.8l9.8-9.8a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 21"/>
+      <path d="M22 21H7"/>
+      <path d="m5 11 9 9"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/>
+      <rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8"/>
+      <path d="M5 10v10h14V10"/>
+      <path d="M10 20v-6h4v6"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      <path d="M12 14.5v2.5"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.2 4.2L19 6.8"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/>
+      <path d="M3 21v-5h5"/>
+      <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/>
+      <path d="M21 3v5h-5"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16"/>
+      <path d="M9 7V4h6v3"/>
+      <path d="m6 7 1 13h10l1-13"/>
+      <path d="M10 11v5M14 11v5"/>
+    </symbol>
+  </svg>
+
+  <div class="app-bg" aria-hidden="true">
+    <span class="bg-blob bg-blob--one"></span>
+    <span class="bg-blob bg-blob--two"></span>
+    <span class="bg-blob bg-blob--three"></span>
+  </div>
+
+  <div id="app" class="app">
+    <!-- 首頁 -->
+    <section id="homeScreen" class="screen home-screen" aria-labelledby="homeTitle">
+      <header class="home-topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-grid"></use></svg>
+          </span>
+          <span class="brand-name">Sudoku Challenge</span>
+        </div>
+        <button id="themeToggle" class="icon-button" type="button" data-action="theme" aria-label="切換為深色模式" title="切換深色／亮色模式">
+          <svg class="icon" id="themeToggleIcon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+        </button>
+      </header>
+
+      <main class="home-main">
+        <section class="hero" aria-label="開始遊戲">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>經典 9×9 邏輯挑戰</span>
+            <h1 id="homeTitle" class="hero-title">
+              <span class="title-en">Sudoku</span>
+              <span class="title-gradient">Challenge</span>
+            </h1>
+            <p class="hero-subtitle">專注當下，逐一破解每一格。五種難度、50 道唯一解關卡，隨時續玩、刷新你的最佳紀錄。</p>
+            <div class="hero-actions">
+              <button id="btnStart" class="btn btn-primary btn-lg" type="button" data-action="start">
+                <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+                <span>開始遊戲</span>
+              </button>
+              <button id="btnContinue" class="btn btn-secondary btn-lg" type="button" data-action="continue" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-continue"></use></svg>
+                <span>繼續遊戲</span>
+              </button>
+            </div>
+            <p id="continueInfo" class="continue-info">目前沒有未完成的遊戲</p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-glow"></div>
+            <div class="hero-board-card">
+              <div class="hero-card-head">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="hero-card-title">今日盤面</span>
+                <span class="hero-card-pill">9×9</span>
+              </div>
+              <div class="hero-board">
+                <span class="hero-tile is-given">5</span>
+                <span class="hero-tile is-given">3</span>
+                <span class="hero-tile"></span>
+                <span class="hero-tile is-given">2</span>
+                <span class="hero-tile is-given">7</span>
+                <span class="hero-tile is-given">9</span>
+                <span class="hero-tile is-given">4</span>
+                <span class="hero-tile is-user is-selected">6</span>
+                <span class="hero-tile is-given">8</span>
+                <span class="hero-tile is-given">1</span>
+                <span class="hero-tile is-note"><i>2</i><i>5</i><i>9</i></span>
+                <span class="hero-tile is-given">6</span>
+                <span class="hero-tile"></span>
+                <span class="hero-tile is-given">7</span>
+                <span class="hero-tile is-given">3</span>
+                <span class="hero-tile is-given">1</span>
+                <span class="hero-tile"></span>
+                <span class="hero-tile is-given">9</span>
+                <span class="hero-tile is-given">4</span>
+                <span class="hero-tile is-given">2</span>
+                <span class="hero-tile is-user">8</span>
+                <span class="hero-tile is-given">5</span>
+                <span class="hero-tile is-given">6</span>
+                <span class="hero-tile is-given">3</span>
+                <span class="hero-tile is-given">1</span>
+              </div>
+            </div>
+            <div class="hero-float hero-float--top">
+              <span class="hero-float-icon"><svg class="icon"><use href="#icon-check"></use></svg></span>
+              <span><strong>唯一解</strong><small>每題皆經驗證</small></span>
+            </div>
+            <div class="hero-float hero-float--bottom">
+              <span class="hero-float-icon is-gold"><svg class="icon"><use href="#icon-trophy"></use></svg></span>
+              <span><strong>5 種難度</strong><small>50 道關卡等你挑戰</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="個人統計">
+          <article class="stat-card stat-card--primary">
+            <span class="stat-label">個人總最高分</span>
+            <strong id="homeTotalScore" class="stat-value">0</strong>
+            <span class="stat-hint">各關卡最高分加總</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">已完成關卡</span>
+            <strong class="stat-value"><span id="homeCompletedCount">0</span><span class="stat-value-sub"> / <span id="homeTotalLevels">50</span></span></strong>
+            <div class="progress-track progress-track--thin" aria-hidden="true"><span id="homeProgressBar" class="progress-fill" style="width:0%"></span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">最高單局得分</span>
+            <strong id="homeHighestSingle" class="stat-value">0</strong>
+            <span class="stat-hint">所有紀錄中的最高分</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">最快完成時間</span>
+            <strong id="homeFastestTime" class="stat-value tabular">--:--</strong>
+            <span class="stat-hint">單一關卡最佳時間</span>
+          </article>
+        </section>
+
+        <section class="section" aria-labelledby="difficultyTitle">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">選擇難度</span>
+              <h2 id="difficultyTitle">從哪個難度開始？</h2>
+            </div>
+            <p>每個難度 10 關，過關後自動解鎖下一關；已完成關卡可重複挑戰。</p>
+          </div>
+          <div id="difficultyCards" class="difficulty-grid"></div>
+        </section>
+
+        <section class="section" aria-label="更多功能">
+          <div class="menu-grid">
+            <button class="menu-card" id="btnLevels" type="button" data-action="levels">
+              <span class="menu-icon menu-icon--blue"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg></span>
+              <span class="menu-body">
+                <strong>關卡選擇</strong>
+                <small>查看 50 個關卡的完成狀態與最佳成績</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="menu-card" id="btnLeaderboard" type="button" data-action="leaderboard">
+              <span class="menu-icon menu-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></span>
+              <span class="menu-body">
+                <strong>最高分排行榜</strong>
+                <small>各難度、各關卡與最近 10 次完成紀錄</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="menu-card" id="btnHowTo" type="button" data-action="howto">
+              <span class="menu-icon menu-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg></span>
+              <span class="menu-body">
+                <strong>遊戲說明</strong>
+                <small>規則、操作方式、工具與計分公式一次看懂</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <footer class="home-footer">
+          <p>所有紀錄僅儲存在目前瀏覽器的 localStorage，不會跨裝置或跨瀏覽器同步，也不是線上全球排行榜。</p>
+          <button id="btnClearRecordsHome" class="link-button link-button--danger" type="button" data-action="clear-records">清除所有紀錄</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 遊戲畫面 -->
+    <section id="gameScreen" class="screen game-screen" aria-labelledby="gameTitle" hidden>
+      <div class="game-wrap">
+        <header class="game-header">
+          <div class="game-title-group">
+            <span id="gameDifficultyBadge" class="badge badge--easy">新手</span>
+            <div class="game-title-text">
+              <h1 id="gameTitle" class="game-level-title">第 1 關</h1>
+              <span id="gameDifficultyEn" class="game-difficulty-en">EASY</span>
+            </div>
+          </div>
+          <div class="hud" role="group" aria-label="遊戲狀態">
+            <div class="hud-card hud-card--score">
+              <span class="hud-label">預估得分</span>
+              <strong id="scoreDisplay" class="hud-value tabular">1,000</strong>
+            </div>
+            <div class="hud-card">
+              <span class="hud-label">時間</span>
+              <strong id="timerDisplay" class="hud-value tabular">00:00</strong>
+            </div>
+            <button class="hud-card hud-card--action" id="errorsCard" type="button" data-action="check-errors" title="檢查錯誤：再次標示所有填錯的格子" aria-label="錯誤次數，點擊可再次標示所有錯誤格">
+              <span class="hud-label">錯誤</span>
+              <strong id="errorsDisplay" class="hud-value tabular">0</strong>
+            </button>
+          </div>
+        </header>
+
+        <div class="game-progress-row">
+          <div class="game-progress-main">
+            <span id="gameProgressText" class="game-progress-text">已填 0 / 0 格</span>
+            <div class="progress-track progress-track--thin" aria-hidden="true">
+              <span id="gameProgressBar" class="progress-fill" style="width:0%"></span>
+            </div>
+          </div>
+          <span id="pencilModeBadge" class="mode-badge" hidden>筆記模式</span>
+          <button id="btnRestart" class="text-button" type="button" data-action="restart">
+            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            <span>重新開始</span>
+          </button>
+        </div>
+
+        <main class="game-main">
+          <div class="board-area">
+            <div id="boardShell" class="board-shell">
+              <div id="board" class="board" role="grid" aria-label="數獨盤面" tabindex="0"></div>
+              <div id="pauseOverlay" class="board-overlay" hidden>
+                <span class="overlay-icon" aria-hidden="true"><svg class="icon"><use href="#icon-lock"></use></svg></span>
+                <h2>遊戲已暫停</h2>
+                <p>計時已停止，盤面已隱藏，<br>不會計算暫停期間的時間。</p>
+                <button id="btnResume" class="btn btn-primary btn-lg" type="button" data-action="resume">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+                  <span>繼續遊戲</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-area">
+            <div id="numpad" class="numpad" role="group" aria-label="數字輸入"></div>
+            <div class="toolbar" role="group" aria-label="遊戲工具">
+              <button id="btnPencil" class="tool-btn" type="button" data-action="pencil" aria-pressed="false" title="筆記模式 (N)">
+                <svg class="icon" aria-hidden="true"><use href="#icon-pencil"></use></svg>
+                <span>筆記</span>
+              </button>
+              <button id="btnUndo" class="tool-btn" type="button" data-action="undo" title="復原 (Ctrl+Z)" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-undo"></use></svg>
+                <span>復原</span>
+              </button>
+              <button id="btnRedo" class="tool-btn" type="button" data-action="redo" title="重做 (Ctrl+Y)" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-redo"></use></svg>
+                <span>重做</span>
+              </button>
+              <button id="btnHint" class="tool-btn" type="button" data-action="hint" title="提示 (H)" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+                <span>提示</span>
+              </button>
+              <button id="btnErase" class="tool-btn" type="button" data-action="erase" title="清除選取格 (Delete / Backspace)" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-eraser"></use></svg>
+                <span>清除</span>
+              </button>
+              <button id="btnPause" class="tool-btn" type="button" data-action="pause" title="暫停遊戲" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>
+                <span>暫停</span>
+              </button>
+              <button id="btnHome" class="tool-btn" type="button" data-action="home" title="返回首頁（自動儲存進度）">
+                <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+                <span>返回首頁</span>
+              </button>
+            </div>
+            <p class="game-shortcuts">鍵盤：<kbd>1</kbd>–<kbd>9</kbd> 輸入・<kbd>方向鍵</kbd> 移動・<kbd>Delete</kbd> 清除・<kbd>N</kbd> 筆記・<kbd>H</kbd> 提示</p>
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalRoot" class="modal-root" hidden>
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+    <div id="modalPanel" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button id="modalClose" class="modal-close icon-button" type="button" aria-label="關閉視窗">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript-card">此遊戲需要啟用 JavaScript 才能執行，請在瀏覽器設定中允許 JavaScript 後重新整理。</div>
+  </noscript>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

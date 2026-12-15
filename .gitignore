@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependencies / logs
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Temp / verification artifacts
+screenshots/
+tmp/
+.tmp/
+*.tmp
